@@ -6,7 +6,7 @@
         <div class="window-bar">
           <span class="window-dots" aria-hidden="true"><i></i><i></i><i></i></span>
           <span class="window-address">{{ project.domain }}</span>
-          <span class="window-state">{{ language === 'es' ? 'Publicado' : 'Live' }}</span>
+          <span class="window-state">{{ project.status[language] }}</span>
         </div>
         <div class="project-details">
           <div class="project-copy">
@@ -22,12 +22,12 @@
               }
             </ul>
             <a class="button button-glass" [href]="project.url" target="_blank" rel="noopener noreferrer">
-              {{ language === 'es' ? 'Visitar sitio' : 'Visit site' }} <span aria-hidden="true">↗</span>
+              {{ project.action[language] }} <span aria-hidden="true">↗</span>
             </a>
           </div>
           <img class="project-preview" [src]="project.preview"
-            [alt]="language === 'es' ? 'Captura de la página de inicio de Arsotek' : 'Screenshot of the Arsotek homepage'"
-            width="1248" height="705" loading="lazy" decoding="async">
+            [alt]="project.previewAlt[language]"
+            [attr.width]="project.previewWidth" [attr.height]="project.previewHeight" loading="lazy" decoding="async">
         </div>
       </article>
     }
