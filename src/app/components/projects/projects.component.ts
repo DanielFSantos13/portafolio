@@ -25,7 +25,7 @@ export class ProjectsComponent {
     },
     {
       title: 'Soon Time',
-      url: 'https://soontime.pleasantloom5.chatgpt.site/',
+      url: 'https://danielfsantos13.github.io/portafolio/soon-time/',
       domain: 'Soon Time',
       preview: 'soon-time.png',
       previewAlt: { es: 'Logotipo de Soon Time', en: 'Soon Time logo' },

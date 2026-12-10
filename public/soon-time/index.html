@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#faf4f0"><meta name="description" content="Organiza los vencimientos de tu despensa y botiquín."><title>Soon Time | Inventario</title><link rel="stylesheet" href="./style.css"><link rel="manifest" href="./manifest.webmanifest"><link rel="icon" type="image/png" href="./soon-time.png"><link rel="apple-touch-icon" sizes="180x180" href="./apple-touch-icon.png"><script src="./app.js" defer></script></head>
+<body>
+<header class="top"><nav class="wrap top-inner" aria-label="Navegación principal">
+<a class="brand" href="./"><img src="./soon-time.png" width="1152" height="864" alt="Soon Time"></a>
+<button id="install" class="btn quiet" type="button" aria-label="Instalar en el móvil"><span class="install-icon" aria-hidden="true">↓</span><span class="install-label">Instalar en el móvil</span></button>
+</nav></header>
+<main class="wrap">
+<section class="panel" aria-labelledby="timeline-title">
+<div class="panel-head"><div><h1 id="timeline-title">Mi inventario</h1><p id="filter-note" aria-live="polite"></p></div><label class="search"><input type="search" id="search" placeholder="Buscar producto" aria-label="Buscar producto"></label></div>
+<div class="views" role="group" aria-label="Ver por vencimiento">
+<button type="button" class="view" data-status="all">Todos <strong id="allCount">0</strong></button>
+<button type="button" class="view" data-status="soon">Próximos a vencer <strong id="soonCount">0</strong></button>
+<button type="button" class="view" data-status="later">En fecha <strong id="laterCount">0</strong></button>
+<button type="button" class="view" data-status="expired">Fecha pasada <strong id="expiredCount">0</strong></button>
+</div>
+<div class="inventory-filters">
+<label>Categoría <select id="category-filter"><option value="all">Todas</option><option value="food">Alimentos</option><option value="medicine">Medicamentos</option></select></label>
+<label>Ubicación <select id="location-filter"><option value="all">Todas</option><option value="pantry">Despensa</option><option value="fridge">Nevera</option><option value="freezer">Congelador</option><option value="cabinet">Botiquín</option><option value="">Sin ubicación</option></select></label>
+</div>
+<ul class="timeline" id="timeline"></ul><p id="empty" class="empty" hidden></p>
+</section>
+<footer><span id="data-note">Datos guardados en este navegador.</span><div class="data-actions">
+<button type="button" class="link" id="export-data">Descargar copia del inventario</button>
+<button type="button" class="link" id="import-data">Importar copia</button>
+<input type="file" id="inventory-file" accept=".json,application/json" hidden>
+<button type="button" class="link" id="clear-demo">Quitar datos de ejemplo</button>
+</div></footer>
+</main>
+<button id="add" class="btn primary floating-add" type="button" aria-label="Agregar producto"><span class="add-icon" aria-hidden="true">+</span><span>Agregar producto</span></button>
+<dialog id="entry"><form id="product-form"><div class="dialog-head"><div><h2 id="entry-title">Agregar producto</h2><p>Confirma la fecha impresa en el envase.</p></div><button type="button" class="icon-btn" data-close="entry" aria-label="Cerrar">×</button></div>
+<div id="recent-box" hidden><p class="form-label">Productos recientes</p><div id="recent" class="filters"></div></div>
+<label class="field">Producto<input id="name" name="name" required maxlength="80" autocomplete="off" placeholder="Ej. Yogur natural"></label>
+<div class="form-grid"><label class="field">Categoría<select name="category" id="category"><option value="food">Alimento</option><option value="medicine">Medicamento</option></select></label><label class="field">Cantidad<input name="quantity" id="quantity" type="number" min="1" max="999" value="1" required></label></div>
+<div class="form-grid"><label class="field">Fecha del envase<input name="date" id="date" type="date" required></label><label class="field">Tipo de fecha<select name="kind" id="kind"><option value="expiry">Vencimiento</option><option value="best">Consumo preferente</option></select></label></div>
+<label class="field">Ubicación (opcional)<select name="storage" id="storage"><option value="">Sin ubicación</option><option value="pantry">Despensa</option><option value="fridge">Nevera</option><option value="freezer">Congelador</option><option value="cabinet">Botiquín</option></select></label>
+<p id="form-message" class="form-message" role="alert" hidden></p><div class="form-actions"><button class="btn primary" type="submit" value="save">Guardar producto</button><button class="btn quiet" id="another" type="submit" value="another">Guardar y agregar otro</button><button class="btn quiet" id="remove-lot" type="button" hidden>Retirar lote</button></div></form></dialog>
+<dialog id="install-info" aria-labelledby="install-title">
+<div class="dialog-head"><h2 id="install-title">Agregar a la pantalla de inicio</h2><button class="icon-btn" type="button" data-close="install-info" aria-label="Cerrar">×</button></div>
+<h3>Android · Chrome</h3>
+<ol><li>Abre Soon Time en Chrome y toca el menú de tres puntos.</li><li>Toca <strong>Agregar a pantalla principal</strong>, elige <strong>Instalar</strong> y confirma.</li></ol>
+<h3>iPhone · Safari</h3>
+<ol><li>Abre Soon Time en Safari y toca <strong>Compartir</strong>.</li><li>Elige <strong>Agregar a inicio</strong>, activa <strong>Abrir como app web</strong> si aparece y toca <strong>Agregar</strong>.</li></ol>
+<p>También puedes usar Soon Time directamente desde el navegador.</p>
+</dialog>
+<div role="status" class="toast" id="toast" hidden><span id="toast-text"></span><button type="button" id="undo" class="link" hidden>Deshacer</button></div>
+</body></html>
